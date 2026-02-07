@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: empire-pro
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: empire-pro
+  template:
+    metadata:
+      labels:
+        app: empire-pro
+    spec:
+      containers:
+      - name: empire-pro
+        image: djnaughtyb/empire-pro:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: MONGO_URI
+          valueFrom:
+            secretKeyRef:
+              name: empire-secrets
+              key: MONGO_URI
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: empire-secrets
+              key: REDIS_URL
+        - name: STRIPE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: empire-secrets
+              key: STRIPE_SECRET_KEY
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: empire-secrets
+              key: JWT_SECRET
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

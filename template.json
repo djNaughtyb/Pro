@@ -1,0 +1,11 @@
+{
+  "title": "Pro Node.js Backend",
+  "description": "Enterprise-grade backend with multi-tenancy, RBAC, audit logs, queue workers, and Kubernetes readiness. For scaling to 100K+ users.",
+  "price": 999,
+  "tier": "pro",
+  "framework": "nodejs",
+  "features": ["Multi-Tenancy", "RBAC", "Audit Logs", "Redis Queue", "Worker Services", "Kubernetes Ready", "Rate Limiting Per Tenant", "JWT Refresh", "Email + SMS", "CI/CD with GitHub Actions"],
+  "stack": ["Node.js", "Express", "MongoDB", "Redis", "RabbitMQ", "Kubernetes", "JWT", "Nodemailer", "Twilio"],
+  "launch": "kubectl apply -f k8s/ && helm install empire ./helm",
+  "upgrade_to": "enterprise"
+}

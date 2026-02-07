@@ -1,0 +1,29 @@
+{
+  "name": "pro-nodejs-backend",
+  "version": "1.0.0",
+  "description": "Pro-stack backend with queues, RBAC, and Kubernetes",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "worker": "node src/workers/queueWorker.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.4.0",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5",
+    "stripe": "^16.0.0",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "redis": "^4.6.10",
+    "winston": "^3.10.0",
+    "nodemailer": "^6.9.12",
+    "express-rate-limit": "^6.10.0",
+    "amqplib": "^0.10.3",
+    "twilio": "^4.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
